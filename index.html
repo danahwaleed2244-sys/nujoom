@@ -205,6 +205,7 @@
   <p class="sub">اضغطي على النجمة لإضافة نجمة ذهبية داخلها</p>
 </header>
 
+<div id="storeWarnSlot"></div>
 <nav class="tabs" id="tabs"></nav>
 <section class="goal" id="goal"></section>
 <main class="board" id="board"></main>
@@ -228,6 +229,7 @@
       <button data-act="cert" class="needs-unlock"><span>🎖️</span>شهادة تميز</button>
       <button data-act="settings" class="needs-unlock"><span>⚙︎</span>الإعدادات</button>
       <button data-act="lock" class="needs-unlock"><span>🔒</span>قفل اللوحة</button>
+      <button data-act="backup" class="needs-unlock" style="grid-column:1/-1"><span>🗂️</span>نسخة احتياطية / استرجاع</button>
     </div>
     <div class="row"><button data-close>إغلاق</button></div>
   </div>
@@ -354,6 +356,23 @@
   <div class="row" id="celRow"></div>
 </div>
 
+<div class="modal" id="bakModal">
+  <div class="card">
+    <h2>🗂️ النسخة الاحتياطية</h2>
+    <p>احفظي ملف النسخة في «الملفات» على جهازك آخر كل يوم. وإذا ضاعت النجوم لأي سبب، ترجعينها كلها من الملف بضغطة.</p>
+    <div class="row"><button class="primary" id="bakSave">⬇️ حفظ ملف النسخة الاحتياطية</button></div>
+    <div class="row"><button id="bakLoadBtn">⬆️ استرجاع من ملف</button></div>
+    <input type="file" id="bakFile" accept=".json,application/json,text/plain" style="display:none">
+    <label>أو انسخي الرمز واحفظيه في الملاحظات:</label>
+    <textarea id="bakCode" style="min-height:90px;font-size:12px;direction:ltr" placeholder="الصقي الرمز هنا للاسترجاع"></textarea>
+    <div class="row"><button id="bakCopy">نسخ الرمز</button><button id="bakPaste">استرجاع من الرمز</button></div>
+    <p id="bakInfo" style="margin-top:12px"></p>
+    <div class="row"><button data-close>إغلاق</button></div>
+  </div>
+</div>
+<div id="storeWarn" style="display:none;position:relative;z-index:2;max-width:620px;margin:12px auto 0;padding:12px 14px;border-radius:14px;background:rgba(255,100,130,.15);border:1px solid rgba(255,120,150,.4);color:#ffd0da;font-size:14px;line-height:1.7;text-align:center">
+⚠️ هذا المتصفح لا يحفظ النجوم بعد الإغلاق (غالبًا تصفح خفي أو متصفح داخل تطبيق).<br>افتحي الرابط من <b>Safari</b> مباشرة، أو استخدمي <b>☰ المزيد ← نسخة احتياطية</b>.
+</div>
 <div class="toast" id="toast"></div>
 
 <script id="board-state" type="application/json">/*STATE*/{"title": "نجوم التميز", "cur": 0, "classes": [{"name": "ثالثة / ١", "students": [{"name": "ألين عبدالرحمن", "n": 0, "w": {}}, {"name": "اميره بدر", "n": 0, "w": {}}, {"name": "بيلسان فواز", "n": 0, "w": {}}, {"name": "تالا سعود", "n": 0, "w": {}}, {"name": "تولين ماجد", "n": 0, "w": {}}, {"name": "جنى مشعل", "n": 0, "w": {}}, {"name": "حلا فارس", "n": 0, "w": {}}, {"name": "دانه صابر", "n": 0, "w": {}}, {"name": "دعاء عدنان", "n": 0, "w": {}}, {"name": "ديالا ماجد", "n": 0, "w": {}}, {"name": "ديم محمد", "n": 0, "w": {}}, {"name": "رتيل عايض", "n": 0, "w": {}}, {"name": "رغد احمد", "n": 0, "w": {}}, {"name": "رهام محمد", "n": 0, "w": {}}, {"name": "رهف ضيف الله", "n": 0, "w": {}}, {"name": "رونه ملفي", "n": 0, "w": {}}, {"name": "ريمان نواف", "n": 0, "w": {}}, {"name": "سباء قاسم", "n": 0, "w": {}}, {"name": "سجى صالح", "n": 0, "w": {}}, {"name": "سحر محمد", "n": 0, "w": {}}, {"name": "غرام محمد", "n": 0, "w": {}}, {"name": "فاطمه سطام", "n": 0, "w": {}}, {"name": "لانا همام", "n": 0, "w": {}}, {"name": "لوليا عاطف", "n": 0, "w": {}}, {"name": "ليان حمود", "n": 0, "w": {}}, {"name": "لين تركي", "n": 0, "w": {}}, {"name": "نجلاء محمد", "n": 0, "w": {}}, {"name": "هوازن ماجد", "n": 0, "w": {}}, {"name": "وسن عادل", "n": 0, "w": {}}, {"name": "وسن عبدالله", "n": 0, "w": {}}], "goal": 300, "reward": ""}, {"name": "ثالثة / ٢", "students": [{"name": "الدانه عيضه", "n": 0, "w": {}}, {"name": "الماس منصور", "n": 0, "w": {}}, {"name": "تولين خلف", "n": 0, "w": {}}, {"name": "جوري عبدالله", "n": 0, "w": {}}, {"name": "حلا سلطان", "n": 0, "w": {}}, {"name": "دانا عساف", "n": 0, "w": {}}, {"name": "دانه نايف", "n": 0, "w": {}}, {"name": "رتيل حميد", "n": 0, "w": {}}, {"name": "رفاء فهد", "n": 0, "w": {}}, {"name": "رند شرف", "n": 0, "w": {}}, {"name": "ريتال عطيه", "n": 0, "w": {}}, {"name": "ريناد علي", "n": 0, "w": {}}, {"name": "ريوف بدر", "n": 0, "w": {}}, {"name": "سجى طلال", "n": 0, "w": {}}, {"name": "سديم محمد", "n": 0, "w": {}}, {"name": "عائشه غازي", "n": 0, "w": {}}, {"name": "غنى محمد", "n": 0, "w": {}}, {"name": "لين عبدالرحمن", "n": 0, "w": {}}, {"name": "مها مانع", "n": 0, "w": {}}, {"name": "وسن عبدالله", "n": 0, "w": {}}, {"name": "وعد عايض", "n": 0, "w": {}}], "goal": 210, "reward": ""}, {"name": "ثانية / ٤", "students": [{"name": "تالا عبدالكريم", "n": 0, "w": {}}, {"name": "تالا منصور", "n": 0, "w": {}}, {"name": "تالين سالم", "n": 0, "w": {}}, {"name": "جمانه عبدالله", "n": 0, "w": {}}, {"name": "جوانا سامي", "n": 0, "w": {}}, {"name": "حور حمد", "n": 0, "w": {}}, {"name": "ديم فيصل", "n": 0, "w": {}}, {"name": "ديما عبدالمجيد", "n": 0, "w": {}}, {"name": "ربا محمود", "n": 0, "w": {}}, {"name": "ربى صليح", "n": 0, "w": {}}, {"name": "رغد ماجد", "n": 0, "w": {}}, {"name": "ريفال متعب", "n": 0, "w": {}}, {"name": "رينا محمد", "n": 0, "w": {}}, {"name": "علياء محمد", "n": 0, "w": {}}, {"name": "عليشا احمد", "n": 0, "w": {}}, {"name": "غدير عبيدالله", "n": 0, "w": {}}, {"name": "غنى فواز", "n": 0, "w": {}}, {"name": "غنى محمد", "n": 0, "w": {}}, {"name": "فيروز محمد", "n": 0, "w": {}}, {"name": "لمى عبدالله", "n": 0, "w": {}}, {"name": "وضحى صالح", "n": 0, "w": {}}], "goal": 210, "reward": ""}], "savedAt": 1794653935176, "teacher": "لطفيه الطلحي", "school": "متوسطة السيل الصغير", "pin": "", "locked": false}/*END*/</script>
@@ -392,9 +411,16 @@
   }
   const cls = ()=> state.classes[state.cur];
   let dirty = false;
+  // ---- durable local storage: localStorage + IndexedDB mirror ----
+  let lsOK=false; try{ localStorage.setItem("__t","1"); lsOK=localStorage.getItem("__t")==="1"; localStorage.removeItem("__t"); }catch(e){}
+  function idb(){ return new Promise((res,rej)=>{ try{ const r=indexedDB.open("nujoom",1); r.onupgradeneeded=()=>r.result.createObjectStore("kv"); r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error); }catch(e){ rej(e); } }); }
+  function idbPut(v){ idb().then(db=>{ const t=db.transaction("kv","readwrite"); t.objectStore("kv").put(v,"state"); }).catch(()=>{}); }
+  function idbGet(){ return idb().then(db=>new Promise(res=>{ const q=db.transaction("kv").objectStore("kv").get("state"); q.onsuccess=()=>res(q.result||null); q.onerror=()=>res(null); })).catch(()=>null); }
+  try{ if(navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(()=>{}); }catch(e){}
+  function saveLocal(){ const j=JSON.stringify(state); try{ localStorage.setItem(KEY,j); }catch(e){} idbPut(j); }
   function persist(){
     state.savedAt = Date.now(); dirty = true; $("saveBtn").classList.add("dirty");
-    try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){}
+    saveLocal();
   }
 
   // ---------- helpers ----------
@@ -492,7 +518,7 @@
     state.classes.forEach((c,i)=>{
       const b=document.createElement("button"); b.className="tab"+(i===state.cur?" on":"");
       b.innerHTML='<span></span><small>'+total(c)+' ★</small>'; b.querySelector("span").textContent=c.name;
-      b.onclick=()=>{ if(i===state.cur) return; state.cur=i; picked.clear(); try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){} render(); window.scrollTo({top:0,behavior:"smooth"}); };
+      b.onclick=()=>{ if(i===state.cur) return; state.cur=i; picked.clear(); saveLocal(); render(); window.scrollTo({top:0,behavior:"smooth"}); };
       t.appendChild(b);
     });
   }
@@ -572,7 +598,7 @@
   // ---------- menu ----------
   $("menuBtn").onclick=()=>openM("menuModal");
   document.querySelectorAll("#menuModal [data-act]").forEach(b=>b.onclick=()=>{ $("menuModal").classList.remove("open"); ACTIONS[b.dataset.act](); });
-  const ACTIONS={week:showWeekStar, leaders:()=>{ setSeg("all"); openM("leadModal"); }, report:openReport, cert:openCert, settings:openSettings, lock:startLock};
+  const ACTIONS={week:showWeekStar, leaders:()=>{ setSeg("all"); openM("leadModal"); }, report:openReport, cert:openCert, settings:openSettings, lock:startLock, backup:openBackup};
 
   // ---------- week star ----------
   function showWeekStar(off=0){
@@ -737,6 +763,30 @@
   };
   $("pinInput").addEventListener("keydown",e=>{ if(e.key==="Enter") $("pinOk").click(); });
 
+  // ---------- backup ----------
+  function stamp(){ const d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+  function openBackup(){
+    $("bakCode").value=""; const b=localStorage.getItem? (()=>{ try{return localStorage.getItem("nujoom-last-backup");}catch(e){return null;} })() : null;
+    $("bakInfo").textContent = b ? "آخر نسخة احتياطية: "+new Date(+b).toLocaleString("ar-SA") : "لم تحفظي نسخة احتياطية بعد.";
+    openM("bakModal");
+  }
+  function markBackup(){ try{ localStorage.setItem("nujoom-last-backup",String(Date.now())); }catch(e){} }
+  $("bakSave").onclick=async()=>{
+    const data=JSON.stringify(state), name=`نجوم التميز - نسخة ${stamp()}.json`;
+    const dl=await getDownloads();
+    if(dl){ try{ await dl.save({filename:name,data}); markBackup(); toast("✅ تم حفظ النسخة"); }catch(e){} return; }
+    if(plainDownload(name,new Blob([data],{type:"application/json"}))){ markBackup(); toast("✅ تم حفظ النسخة"); } else toast("استخدمي «نسخ الرمز»");
+  };
+  $("bakCopy").onclick=async()=>{ const code=JSON.stringify(state); $("bakCode").value=code; try{ await navigator.clipboard.writeText(code); markBackup(); toast("✅ تم نسخ الرمز، الصقيه في الملاحظات"); }catch(e){ toast("انسخي الرمز من المربع"); } };
+  function restore(text){
+    try{ const v=JSON.parse(text); if(!v||!Array.isArray(v.classes)) throw 0;
+      state=v; state.savedAt=Date.now(); normalize(); undoStack.length=0; persist(); render(); $("bakModal").classList.remove("open"); toast("✅ تم استرجاع النجوم");
+    }catch(e){ toast("الملف أو الرمز غير صحيح"); }
+  }
+  $("bakLoadBtn").onclick=()=>$("bakFile").click();
+  $("bakFile").onchange=e=>{ const f=e.target.files[0]; if(!f) return; const r=new FileReader(); r.onload=()=>restore(r.result); r.readAsText(f); e.target.value=""; };
+  $("bakPaste").onclick=()=>restore($("bakCode").value.trim());
+
   // ---------- capabilities ----------
   let artifactApi=null, dlPromise=null;
   function use(name){ try{ if(window.claude && typeof window.claude.use==="function") return window.claude.use(name).catch(()=>null); }catch(e){} return Promise.resolve(null); }
@@ -744,7 +794,7 @@
   function getDownloads(){ dlPromise = dlPromise || use("downloads"); return dlPromise; }
   getDownloads();
   $("saveBtn").onclick=async()=>{
-    state.savedAt=Date.now(); try{ localStorage.setItem(KEY,JSON.stringify(state)); }catch(e){}
+    state.savedAt=Date.now(); saveLocal();
     if(!artifactApi){ toast("✅ محفوظ على هذا الجهاز"); $("saveBtn").classList.remove("dirty"); return; }
     const json=JSON.stringify(state).replace(/</g,"\\u003c");
     const html=PRISTINE.replace(/\/\*STATE\*\/[\s\S]*?\/\*END\*\//, ()=>"/*STATE*/"+json+"/*END*/");
@@ -753,6 +803,8 @@
   };
 
   render();
+  if(!lsOK && !window.claude){ const w=$("storeWarn"); $("storeWarnSlot").replaceWith(w); w.style.display="block"; }
+  idbGet().then(j=>{ if(!j) return; try{ const v=JSON.parse(j); if(v && v.classes && v.savedAt>(state.savedAt||0)){ state=v; normalize(); render(); } }catch(e){} });
 })();
 </script>
 </body>
